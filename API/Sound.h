@@ -46,7 +46,7 @@ public:
   Sound* NextSound;
 
   Sound(void);
-  Sound(char* FileName, int WantedSampleFreq);
+  Sound(const char* FileName, int WantedSampleFreq);
   signed char GetSample(void);
   bool HasEnded(void);
   

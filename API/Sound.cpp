@@ -8,7 +8,7 @@ Sound::Sound(void)
 
 }
 
-Sound::Sound(char *FileName, int WantedSampleFreq)
+Sound::Sound(const char *FileName, int WantedSampleFreq)
 {
   FILE *file;
     
