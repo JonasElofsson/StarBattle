@@ -71,7 +71,7 @@ void PinHW::UpdatePin(PinData_write* PDW, PinData_read* PDR)
   w_data(0x00, (unsigned char*)PDW, sizeof(PinData_write), 0, 0);
   for(int i = 0; i < sizeof(PinData_read); i++)
   {
-    ((unsigned char*)PDR)[i] = spiBufRx[i];
+    ((unsigned char*)PDR)[i] = spiBufRx[i + 5];
   }
 }
 
