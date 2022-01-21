@@ -1,0 +1,31 @@
+#ifndef GFXHANDLER
+#define GFXHANDLER
+
+#include <stdio.h>
+
+#include "PinHW.h"
+#include "Bitmap.h"
+#include "FontHandler.h"
+
+
+class GfxHandler
+{
+public:
+  Bitmap *myBitmaps[1024];
+  Font *myFonts[1024];
+  
+  PinHW* HW;
+  
+  int NrOfBitmaps;
+  int NrOfFonts;
+  
+  Bitmap* AddBitmap(char* filename, bool UseTransparancy);
+  Font* AddFont(char* filename, int SizeX, int SizeY, char *UsedCharacters);
+  
+  void NormalizeColors(unsigned char* Pixels, int NrOfPixels, unsigned int* Colors, bool UseTransparancy);
+  
+  GfxHandler(PinHW* pHW);
+  ~GfxHandler(void);
+};
+
+#endif

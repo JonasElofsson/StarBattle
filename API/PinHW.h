@@ -21,7 +21,7 @@ typedef struct __attribute__ ((__packed__)) PD_w
   unsigned char Coils_L;
   unsigned char Coils_H;
   unsigned char HUB75_X_Offset;
-  unsigned char HIB75_Y_Offset;
+  unsigned char HUB75_Y_Offset;
 } PinData_write;
 
 typedef struct __attribute__ ((__packed__)) PD_r

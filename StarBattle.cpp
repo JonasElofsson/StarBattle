@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "API/PinHW.h"
+#include "API/GfxHandler.h"
 #include "StarBattle.h"
 
 
@@ -13,6 +14,11 @@ int main(void)
     printf("PinHW\n");
     PinHW* PHW = new PinHW();
     PHW->SH = SH;
+
+    GfxHandler* GH = new GfxHandler(PHW);
+
+    Bitmap* JonaseBM = GH->AddBitmap("Bitmaps/Jonase_128x32x1_transparent_back.bmp", false);
+    JonaseBM->UploadBitmap(0, 0, 0, 0, 128, 32);
 
     printf("Sound\n");
     Sound* GetHim = new Sound("Sounds/Credits_40.wav", 44100);
@@ -33,6 +39,8 @@ int main(void)
 
     int coils = 0;
 
+    int Adr = 0x1000;
+
     while(1)
     {
         printf("Switches:\n");
@@ -40,14 +48,14 @@ int main(void)
         {
             for(int j = 0; j < 8; j++)
             {
-                printf("%02X ", PDR.Switches[j + (i*8)]);
+                //printf("%02X ", PDR.Switches[j + (i*8)]);
             }
-            printf("\n");
+            //printf("\n");
         }
 
         printf("\nDirect in: %02X\n", PDR.DirectIn);            
 
-        for(int i = 0; i < 5; i++)
+        for(int i = 0; i < 1; i++)
         {
             PHW->WaitForSync();
             PHW->UpdateSound();
@@ -82,6 +90,17 @@ int main(void)
         coils++;
         if(coils >= 256) coils = 0;
 
+        PDW.HUB75_X_Offset--;
+        PDW.HUB75_Y_Offset--;
+        
+
         PHW->UpdatePin(&PDW, &PDR);
+
+        unsigned char Screen[16] = {0xFC, 0xA8, 0x54, 0xC0, 0x80, 0x40, 0x30, 0x20, 0x10, 0x0C, 0x08, 0x04, 0xFF, 0x80, 0x40, 0x08};
+        PHW->write_data(Adr, Screen, 16, 4, 0);
+        //Adr++;
+        if(Adr >= 0x5000) Adr = 0x1000;
+
+        printf("Adr: %04X\n", Adr);
     }
 }

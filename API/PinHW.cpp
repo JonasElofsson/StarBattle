@@ -139,7 +139,7 @@ void PinHW::UpdateSound(void)
 
 	if(digitalRead(23) == 1)
   {
-    WriteSoundData(1000);
+    WriteSoundData(800);
   }
 	
 }

@@ -311,6 +311,9 @@ Sound* CharacterHandler::SayRandom(int aLine)
 
 		return SayRandom(SelectedC, aLine);
 	}
+
+	printf("Now we might crash...\n");
+	return (Sound*)0;
 }
 
 void CharacterHandler::SayDialogue(DialogLine* DL)

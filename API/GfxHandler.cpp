@@ -1,0 +1,75 @@
+#include "GfxHandler.h"
+
+
+GfxHandler::GfxHandler(PinHW* pHW)
+{
+  NrOfBitmaps = 0;
+  NrOfFonts = 0;
+  
+  HW = pHW;
+}
+
+Bitmap* GfxHandler::AddBitmap(char* filename, bool UseTransparancy)
+{
+  Bitmap *aBitmap = new Bitmap(filename, HW);
+  
+  myBitmaps[NrOfBitmaps] = aBitmap;
+  NrOfBitmaps++;
+  
+  //Now go through all bitmap pixels and find out which colors are used and if they already exist in the handler.
+  
+  NormalizeColors(aBitmap->BitmapData, aBitmap->Height * aBitmap->Width, aBitmap->Color, UseTransparancy);
+  
+  return aBitmap;
+}
+
+Font* GfxHandler::AddFont(char* filename, int SizeX, int SizeY, char *UsedCharacters)
+{
+  Font *aFont = new Font(filename, HW, SizeX, SizeY, UsedCharacters);
+  printf("Created font.\n");
+  myFonts[NrOfFonts] = aFont;
+  NrOfFonts++;
+  
+  //Now go through all bitmap pixels and find out which colors are used and if they already exist in the handler.
+  for(int i = 0; i < 256; i++)
+  {
+    if(aFont->FD[i])
+    {
+      NormalizeColors(aFont->FD[i], aFont->Size_X * aFont->Size_Y, aFont->Color, true);
+    }
+  }
+  
+  return aFont;
+}
+
+void GfxHandler::NormalizeColors(unsigned char* Pixels, int NrOfPixels, unsigned int* Colors, bool UseTransparancy)
+{
+  bool ColorUpdated;
+
+  for(int i = 0; i < NrOfPixels; i++)
+  {
+  	if((Pixels[i] != 0) || (UseTransparancy == false))
+  	{
+  		ColorUpdated = false;
+  		unsigned int color = Colors[Pixels[i]];
+
+      unsigned char B = color;
+      unsigned char G = color >> 8;
+      unsigned char R = color >> 16;
+
+      Pixels[i] = (R & 0xC0) + ((G & 0xC0) >> 2) + ((B & 0xC0) >> 4);
+
+      if(color == 0x00010101)
+      {
+        Pixels[i] |= 0x01; //Transparent!
+        printf("Transparent!\n");
+      }
+  	}
+  }
+}
+
+GfxHandler::~GfxHandler(void)
+{
+  for(int i = 0; i < NrOfBitmaps; i++) delete myBitmaps[i];
+}
+  

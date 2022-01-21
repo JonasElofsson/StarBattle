@@ -1,4 +1,4 @@
-SOURCES = StarBattle.cpp API/Sound.cpp API/PinHW.cpp
+SOURCES = StarBattle.cpp API/Sound.cpp API/PinHW.cpp API/Bitmap.cpp API/GfxHandler.cpp API/FontHandler.cpp API/Character.cpp
 OBJECTS = $(SOURCES:%.cpp=%.o)
 
 TARGET = StarBattle
