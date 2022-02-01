@@ -48,21 +48,23 @@ void GfxHandler::NormalizeColors(unsigned char* Pixels, int NrOfPixels, unsigned
 
   for(int i = 0; i < NrOfPixels; i++)
   {
-  	if((Pixels[i] != 0) || (UseTransparancy == false))
+ // 	if((Pixels[i] != 0) || (UseTransparancy == false))
   	{
   		ColorUpdated = false;
   		unsigned int color = Colors[Pixels[i]];
+      
+      //if(i % 128 == 0) printf("%02X ", Pixels[i]);
+
 
       unsigned char B = color;
       unsigned char G = color >> 8;
       unsigned char R = color >> 16;
 
       Pixels[i] = (R & 0xC0) + ((G & 0xC0) >> 2) + ((B & 0xC0) >> 4);
-
+   
       if(color == 0x00010101)
       {
         Pixels[i] |= 0x01; //Transparent!
-        printf("Transparent!\n");
       }
   	}
   }

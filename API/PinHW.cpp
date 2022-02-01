@@ -59,7 +59,7 @@ unsigned char PinHW::write_data(int Adr, unsigned char* Data, int length, int wr
       if(LocalCount > 0)
       {
         byte_to_return = w_data(CurrentAdr, SplitBuf, LocalCount, wrap, dont_write_zeroes);
-        CurrentAdr += (512 * WrapsPerBlock);
+        CurrentAdr += (256 * WrapsPerBlock);
       }
     }
   }
@@ -115,7 +115,7 @@ unsigned char PinHW::w_data(int Adr, unsigned char* Data, int length, int wrap, 
 
 void PinHW::WaitForSync(void)
 {
-  static int Last;
+  static int Last = digitalRead(22);
 
   int current = digitalRead(22);
 

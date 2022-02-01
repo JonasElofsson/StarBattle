@@ -59,6 +59,11 @@ Bitmap::Bitmap(char* fileName, PinHW* pHW)
     
     fread((void*)&Color, sizeof(unsigned int), 256, file);
 
+	//printf("Color table:");
+	//for(int i = 0; i < 256; i++) printf("%08X ", Color[i]);
+
+	//printf("\n******\n\n");
+
     BitmapData = (unsigned char*)malloc(BMP_H.ImageWidth * BMP_H.ImageHeight);
     
     fseek(file, BMP_H.FileOffsetToPixelArray, SEEK_SET);
