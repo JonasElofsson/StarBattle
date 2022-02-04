@@ -64,6 +64,9 @@ public:
   void PlotPixel(unsigned int X, unsigned int Y, unsigned char Color);
   unsigned char GetPixel(unsigned int X, unsigned int Y);
 
+  void PutBitmap(Bitmap* aBitmap, int X, int Y, int UseTransparancy);
+  void PutBitmap(Bitmap* aBitmap, int SourceX, int SourceY, int DestX, int DestY, int Width, int Height, int UseTransparancy);
+
 };
 
 #endif

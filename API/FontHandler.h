@@ -2,6 +2,7 @@
 #define FONTHANDLER
 
 #include "PinHW.h"
+#include "Bitmap.h"
 
 const unsigned int BitmapHWAdress_[3] = {0x60000,0x40000,0x20000};
 
@@ -48,12 +49,16 @@ public:
   unsigned char *FD[256];
   int Size_X, Size_Y;
   
+  int PValue[256]; //X size of each character
+
   Font(char* filename, PinHW* vHW, int Size_X, int Size_Y, char *UsedCharacters);
   ~Font();
   
   void PrintString(char* String, int X, int Y);
   void VPrintString(char* String, int X, int Y);
-  
+  void BPrintString(Bitmap* aBitmap, char* String, int X, int Y);
+  int PLenght(char* String);
+
   void Rotate(void);
 
 };

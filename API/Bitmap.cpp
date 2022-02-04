@@ -209,7 +209,7 @@ void Bitmap::DrawLine(int X, int Y, int x, int y, unsigned char Color)
 
 void Bitmap::PlotPixel(unsigned int X, unsigned int Y, unsigned char Color)
 {
-	//printf("Plot X:%d Y:%d\n", X, Y);
+	//printf("Plot X:%d Y:%d P:%02X\n", X, Y, Color);
 	if((X < Width) && (Y < Height))
 	{
 		BitmapData[X + (Y * Width)] = Color;
@@ -224,6 +224,32 @@ unsigned char Bitmap::GetPixel(unsigned int X, unsigned int Y)
 	}
 	else
 		return 0;
+}
+
+void Bitmap::PutBitmap(Bitmap* aBitmap, int _X, int _Y, int UseTransparancy)
+{
+	for(int X = 0; X < aBitmap->Width; X++)
+	{
+		for(int Y = 0; Y < aBitmap->Height; Y++)
+		{
+			char P = GetPixel(X, Y);
+			if(!UseTransparancy) aBitmap->PlotPixel(X + _X, Y + _Y, P);
+			else if(P != 0x01) aBitmap->PlotPixel(X + _X, Y + _Y, P);
+		}
+	}
+}
+
+void Bitmap::PutBitmap(Bitmap* aBitmap, int SourceX, int SourceY, int DestX, int DestY, int Width, int Height, int UseTransparancy)
+{
+	for(int X = 0; X < Width; X++)
+	{
+		for(int Y = 0; Y < Height; Y++)
+		{
+			char P = GetPixel(SourceX + X, SourceY + Y);
+			if(!UseTransparancy) aBitmap->PlotPixel(X + DestX, Y + DestY, P);
+			else if(P != 0x01) aBitmap->PlotPixel(X + DestX, Y + DestY, P);
+		}
+	}
 }
 
 Bitmap::~Bitmap()

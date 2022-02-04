@@ -20,7 +20,17 @@ int main(void)
     Bitmap* JonaseBM = GH->AddBitmap("Bitmaps/Jonase_256x32x17.bmp", false);
     Bitmap* WhiteBM = GH->AddBitmap("Bitmaps/border.bmp", false);
     WhiteBM->UploadBitmap(0, 0, 0, 0, 128, 32);
+    Bitmap* BadPac20x20x14 = GH->AddBitmap("Bitmaps/Bad_pacman.bmp", false);
+    Font* F5x5 = GH->AddFont("Bitmaps/5x5_font.bmp", 5, 5, "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890.,!? ");
+    Font* F10x10 = GH->AddFont("Bitmaps/Font_10x10.bmp", 10, 10, "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789., ");
+    
+    int L = F10x10->PLenght("BU");
+    printf("Jonas:%d\n", L);
 
+    Bitmap* aBM = new Bitmap(128, 32, PHW);
+    WhiteBM->PutBitmap(aBM, 0, 0, 0);
+    int tX = (128 - L) / 2;
+    F10x10->BPrintString(aBM, "JONAS", tX, 11);
     printf("Sound\n");
     Sound* GetHim = new Sound("Sounds/Credits_40.wav", 44100);
 
@@ -47,6 +57,13 @@ int main(void)
 
     //JonaseBM->UploadBitmap(0, 0, 0, 0, 256, 32);
     //JonaseBM->UploadBitmap(0, 0, 0, 32, 256, 32);
+
+    int JX = 0, JY = 0;
+    int MX = 2, MY = 1;
+
+    int PacX = -20;
+
+    int PacF = 0;
 
     while(1)
     {
@@ -103,14 +120,43 @@ int main(void)
 
         frame++;
         if(frame == 17) frame = 0;
+        if(coils % 2 == 0) 
+        {
+            JX += MX;
+            JY += MY;
 
-        JonaseBM->UploadBitmap(0, frame*32, 0, buffer * 32, 256, 32);
+            if(JX > 128 - L) MX *= -1;
+            if(JX < 0) MX *= -1;
+
+            if(JY > 22) MY *= -1;
+            if(JY < 0) MY *= -1;
+        }
+
+        
+
+        if(coils % 2 == 0) PacX++;
+        if(PacX >= 130) PacX = -20;
+        PacF++;
+        if(PacF >= 14) PacF = 0;
+
+        WhiteBM->PutBitmap(aBM, 0, 0, 0);
+        F10x10->BPrintString(aBM, "ABCDEFGHIJKL", JX, JY - 11);
+        F10x10->BPrintString(aBM, "GURKA E GOTT", JX, JY);
+        F10x10->BPrintString(aBM, "SA E DE ME DE", JX, JY + 11);
+        F5x5->BPrintString(aBM, "CREDITS 20", 30, 20);
+        F5x5->BPrintString(aBM, "MNOPQRSTUVWXYZ", 15, 5);
+        BadPac20x20x14->PutBitmap(aBM, 0, PacF * 20, PacX, 6, 20, 20, 1);
+        F5x5->BPrintString(aBM, "ABCDEFGHIJKL", 25, 13);
+
+
+        //JonaseBM->UploadBitmap(0, frame*32, 0, buffer * 32, 256, 32);
+        aBM->UploadBitmap(0, 0, 0, 0, 128, 32);
     
         //if(coils % 2 == 0) PDW.HUB75_Y_Offset++;
-        PDW.HUB75_Y_Offset = 32 * buffer;
-        //PDW.HUB75_Y_Offset = 0;
-        if(coils % 3 == 0) PDW.HUB75_X_Offset++;
-        
+        //PDW.HUB75_Y_Offset = 32 * buffer;
+        PDW.HUB75_Y_Offset = 0;
+        //if(coils % 3 == 0) PDW.HUB75_X_Offset++;
+        PDW.HUB75_X_Offset = 0;
 
         PHW->UpdatePin(&PDW, &PDR);
 

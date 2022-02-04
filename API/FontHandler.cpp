@@ -3,11 +3,15 @@
 #include <stdlib.h>
 #include <cstring>
 #include "PinHW.h"
+#include "Bitmap.h"
 
 Font::Font(char* filename, PinHW* pHW, int SizeX, int SizeY, char *UsedCharacters)
 {
     int NrOfCharacters;
     int FontCounter;
+
+    int PValue[256]; //X size of each character
+
     HW = pHW;
   
     Size_X = SizeX;
@@ -64,7 +68,6 @@ Font::Font(char* filename, PinHW* pHW, int SizeX, int SizeY, char *UsedCharacter
 				fread(((void*)&(FD[CurrentCharacter][row * Size_X])), Size_X, 1, file);
 				if(FD[CurrentCharacter][row * Size_X]) printf("*"); else printf(" ");
       }
-
     }
     printf("\n");
     fclose(file);
@@ -122,6 +125,43 @@ void Font::VPrintString(char* String, int X, int Y)
     }
     SCounter++;
   }
+}
+
+int Font::PLenght(char* String)
+{
+  int i = 0;
+  int L = 0;
+  while(String[i] != 0)
+  {
+    L += PValue[String[i]] + 1;
+    i++;
+  }
+
+  return L - 1;
+}
+
+void Font::BPrintString(Bitmap* aBitmap, char* String, int X, int Y)
+{
+  //X -= Size_X;
+
+  int i = 0;
+  while(String[i] != 0)
+  {
+    for(int cX = 0; cX < Size_X; cX++)
+    {
+      for(int cY = 0; cY < Size_Y; cY++)
+      {
+        unsigned char P = FD[String[i]][cX + (Size_X * cY)];
+        if(P != 0x01)//Transparent?
+        {
+          aBitmap->PlotPixel(X + cX, Y + cY, P);
+        }
+      }
+    }
+    X += (PValue[String[i]] + 1);
+    i++;
+  }
+
 }
 
 void Font::Rotate(void)

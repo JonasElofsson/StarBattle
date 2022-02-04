@@ -36,15 +36,71 @@ Font* GfxHandler::AddFont(char* filename, int SizeX, int SizeY, char *UsedCharac
     if(aFont->FD[i])
     {
       NormalizeColors(aFont->FD[i], aFont->Size_X * aFont->Size_Y, aFont->Color, true);
+      CalculateXSizes(aFont, i);
     }
   }
   
   return aFont;
 }
 
+void GfxHandler::CalculateXSizes(Font* aFont, char Character)
+{
+   //Calculate the X size of this character
+      int Found = 0;
+      int SX = 0;
+      printf("\n");
+      for(int CY = 0; CY < aFont->Size_Y; CY++)
+      {
+        
+        for(int CX = 0; CX < aFont->Size_X; CX++)
+        {
+          printf("%02X ", aFont->FD[Character][(CY * aFont->Size_X) + CX]);
+        }
+        printf("\n");
+      }
+
+      for(int CY = 0; CY < aFont->Size_Y; CY++)
+      {
+        
+        for(int CX = 0; CX < aFont->Size_X; CX++)
+        {
+          if(aFont->FD[Character][(CY * aFont->Size_X) + CX] == 0x01) printf(" ");
+          else printf("*");
+        }
+        printf("\n");
+      }
+
+      for(int CX = aFont->Size_X - 1; CX >= 0 ; CX--)
+      {
+        for(int CY = 0; CY < aFont->Size_Y; CY++)
+        {
+          printf("%02X ", aFont->FD[Character][(CY * aFont->Size_X) + CX]);
+          if(aFont->FD[Character][(CY * aFont->Size_X) + CX] != 0x01) //Transparent?
+          {
+            Found = 1;
+            SX = CX + 1;
+            printf("!%02X!", aFont->FD[Character][(CY * aFont->Size_X) + CX] );
+            break;
+          }
+        }
+        
+        if(Found == 1) break;
+      }
+      
+      if(SX == 0) //Space?
+      {
+        SX = (aFont->Size_X) / 3;
+      }
+      aFont->PValue[Character] = SX;
+
+      printf("Size of %c is %i.\n", Character, SX);
+}
+
 void GfxHandler::NormalizeColors(unsigned char* Pixels, int NrOfPixels, unsigned int* Colors, bool UseTransparancy)
 {
   bool ColorUpdated;
+
+  printf("NC, %d pixels\n", NrOfPixels);
 
   for(int i = 0; i < NrOfPixels; i++)
   {

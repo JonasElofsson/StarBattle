@@ -23,6 +23,7 @@ public:
   Font* AddFont(char* filename, int SizeX, int SizeY, char *UsedCharacters);
   
   void NormalizeColors(unsigned char* Pixels, int NrOfPixels, unsigned int* Colors, bool UseTransparancy);
+  void CalculateXSizes(Font* aFont, char Character);
   
   GfxHandler(PinHW* pHW);
   ~GfxHandler(void);
