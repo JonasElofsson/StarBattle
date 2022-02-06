@@ -2,6 +2,7 @@
 #include "API/PinHW.h"
 #include "API/GfxHandler.h"
 #include "API/LampHandler.h"
+#include "API/Hiscore.h"
 #include "StarBattle.h"
 
 
@@ -9,6 +10,8 @@ int main(void)
 {
     PinData_read PDR;
     PinData_write PDW;
+
+    HighScoreKeeper* HSK = new HighScoreKeeper("/home/pi/StarBattleHighscores");  
 
     LampHandler* LH = new LampHandler(&PDW);
     LH->AddLamp(5, 10, 30, "Hej");
