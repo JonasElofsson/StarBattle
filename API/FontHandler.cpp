@@ -5,7 +5,7 @@
 #include "PinHW.h"
 #include "Bitmap.h"
 
-Font::Font(char* filename, PinHW* pHW, int SizeX, int SizeY, char *UsedCharacters)
+Font::Font(const char* filename, PinHW* pHW, int SizeX, int SizeY, const char *UsedCharacters)
 {
     int NrOfCharacters;
     int FontCounter;

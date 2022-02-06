@@ -36,13 +36,16 @@ int main(void)
     Font* F5x5 = GH->AddFont("Bitmaps/5x5_font.bmp", 5, 5, "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890.,!? ");
     Font* F10x10 = GH->AddFont("Bitmaps/Font_10x10.bmp", 10, 10, "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789., ");
     
-    int L = F10x10->PLenght("BU");
+    int L = F10x10->PLenght((char*)"BU");
     printf("Jonas:%d\n", L);
 
     Bitmap* aBM = new Bitmap(128, 32, PHW);
     WhiteBM->PutBitmap(aBM, 0, 0, 0);
     int tX = (128 - L) / 2;
-    F10x10->BPrintString(aBM, "JONAS", tX, 11);
+    F10x10->BPrintString(aBM, (char*)"JONAS", tX, 11);
+
+    printf("Distance:%d\n", LH->GetDistance(10, 10, 20, 20));
+
     printf("Sound\n");
     Sound* GetHim = new Sound("Sounds/Credits_40.wav", 44100);
 
@@ -154,13 +157,13 @@ int main(void)
         if(PacF >= 14) PacF = 0;
 
         WhiteBM->PutBitmap(aBM, 0, 0, 0);
-        F10x10->BPrintString(aBM, "ABCDEFGHIJKL", JX, JY - 11);
-        F10x10->BPrintString(aBM, "GURKA E GOTT", JX, JY);
-        F10x10->BPrintString(aBM, "SA E DE ME DE", JX, JY + 11);
-        F5x5->BPrintString(aBM, "CREDITS 20", 30, 20);
-        F5x5->BPrintString(aBM, "MNOPQRSTUVWXYZ", 15, 5);
+        F10x10->BPrintString(aBM, (char*)"ABCDEFGHIJKL", JX, JY - 11);
+        F10x10->BPrintString(aBM, (char*)"GURKA E GOTT", JX, JY);
+        F10x10->BPrintString(aBM, (char*)"SA E DE ME DE", JX, JY + 11);
+        F5x5->BPrintString(aBM, (char*)"CREDITS 20", 30, 20);
+        F5x5->BPrintString(aBM, (char*)"MNOPQRSTUVWXYZ", 15, 5);
         BadPac20x20x14->PutBitmap(aBM, 0, PacF * 20, PacX, 6, 20, 20, 1);
-        F5x5->BPrintString(aBM, "ABCDEFGHIJKL", 25, 13);
+        F5x5->BPrintString(aBM, (char*)"ABCDEFGHIJKL", 25, 13);
 
 
         //JonaseBM->UploadBitmap(0, frame*32, 0, buffer * 32, 256, 32);

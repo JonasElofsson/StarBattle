@@ -24,7 +24,7 @@ Bitmap::Bitmap(int SizeX, int SizeY, PinHW* pHW)
 	HW = pHW;
 }
 
-Bitmap::Bitmap(char* fileName, PinHW* pHW)
+Bitmap::Bitmap(const char* fileName, PinHW* pHW)
 {
     FILE *file;
     

@@ -51,7 +51,7 @@ public:
   
   int PValue[256]; //X size of each character
 
-  Font(char* filename, PinHW* vHW, int Size_X, int Size_Y, char *UsedCharacters);
+  Font(const char* filename, PinHW* vHW, int Size_X, int Size_Y, const char *UsedCharacters);
   ~Font();
   
   void PrintString(char* String, int X, int Y);

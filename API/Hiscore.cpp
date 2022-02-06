@@ -8,7 +8,7 @@
 #include <cstring>
 #include <stdio.h>
 
-HighScoreKeeper::HighScoreKeeper(char* Filename)
+HighScoreKeeper::HighScoreKeeper(const char* Filename)
 {
 	FILE *file;
 

@@ -37,16 +37,25 @@ class LampHandler
 {
     public:
     Lamp* Lamps[64]; 
-
+    int Filter[64];
     PinData_write* PDW;
 
     LampHandler(PinData_write* pdw);
 
-    void AddLamp(int No, int PosX, int PosY, char* Name);
+    void AddLamp(int No, int PosX, int PosY, const char* Name);
     void Tick();
 
-    Lamp* GetLamp(char* Name);
+    Lamp* GetLamp(const char* Name);
 
+    int GetDistance(int X1, int Y1, int X2, int Y2);
+
+    void Filter_closer_than(int Distance, int X, int Y);
+    void Filter_left_of(int X);
+    void Filter_under(int Y);
+    void InvertFilter(void);    
+    void AllPower(int Power);
+    void FilteredPower(int Power);
+    
 };
 
 #endif

@@ -9,7 +9,7 @@ GfxHandler::GfxHandler(PinHW* pHW)
   HW = pHW;
 }
 
-Bitmap* GfxHandler::AddBitmap(char* filename, bool UseTransparancy)
+Bitmap* GfxHandler::AddBitmap(const char* filename, bool UseTransparancy)
 {
   Bitmap *aBitmap = new Bitmap(filename, HW);
   
@@ -23,7 +23,7 @@ Bitmap* GfxHandler::AddBitmap(char* filename, bool UseTransparancy)
   return aBitmap;
 }
 
-Font* GfxHandler::AddFont(char* filename, int SizeX, int SizeY, char *UsedCharacters)
+Font* GfxHandler::AddFont(const char* filename, int SizeX, int SizeY, const char *UsedCharacters)
 {
   Font *aFont = new Font(filename, HW, SizeX, SizeY, UsedCharacters);
   printf("Created font.\n");

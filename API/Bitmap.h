@@ -52,7 +52,7 @@ public:
   unsigned char *BitmapData;
   
   Bitmap(void);
-  Bitmap(char* filename, PinHW* pHW);
+  Bitmap(const char* filename, PinHW* pHW);
   Bitmap(int SizeX, int SizeY, PinHW* pHW);
   ~Bitmap();
   

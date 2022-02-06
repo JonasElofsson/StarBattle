@@ -20,7 +20,7 @@ public:
 
 	Data myData;
 
-	HighScoreKeeper(char* Filename);
+	HighScoreKeeper(const char* Filename);
 
 	char myFileName[1000];
 
