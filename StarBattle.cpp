@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "API/PinHW.h"
 #include "API/GfxHandler.h"
+#include "API/LampHandler.h"
 #include "StarBattle.h"
 
 
@@ -8,6 +9,14 @@ int main(void)
 {
     PinData_read PDR;
     PinData_write PDW;
+
+    LampHandler* LH = new LampHandler(&PDW);
+    LH->AddLamp(5, 10, 30, "Hej");
+    LH->AddLamp(30, 700, 600, "Hopp");
+
+    LH->GetLamp("Hej")->LS = Twinkle;
+    LH->GetLamp("Hopp")->LS = On;
+
 
     printf("SoundHandler\n");
     SoundHandler* SH = new SoundHandler();
@@ -67,6 +76,8 @@ int main(void)
 
     while(1)
     {
+        LH->Tick();
+
         printf("Switches:\n");
         for(int i = 0; i < 8; i++)
         {
