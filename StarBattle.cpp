@@ -3,6 +3,9 @@
 #include "API/GfxHandler.h"
 #include "API/LampHandler.h"
 #include "API/Hiscore.h"
+#include "API/CoilHandler.h"
+#include "API/SwitchHandler.h"
+#include "API/DirectInHandler.h"
 #include "StarBattle.h"
 
 
@@ -10,6 +13,14 @@ int main(void)
 {
     PinData_read PDR;
     PinData_write PDW;
+
+    SwitchHandler* SwH = new SwitchHandler(&PDR);
+    
+    DirectInputHandler* DIH = new DirectInputHandler(&PDR);
+
+    CoilHandler* CH = new CoilHandler(&PDW);
+    CH->AddCoil(0, "Coil0");
+    CH->AddCoil(1, "Coil1");
 
     HighScoreKeeper* HSK = new HighScoreKeeper("/home/pi/StarBattleHighscores");  
 
@@ -80,10 +91,17 @@ int main(void)
 
     int PacF = 0;
 
+    CH->EnableCoil("Coil0", 60);
+    CH->EnableCoil(1, 60);
+    
     while(1)
     {
         LH->Tick();
 
+        SwH->Tick();
+        DIH->Tick();
+
+        CH->Tick();
         printf("Switches:\n");
         for(int i = 0; i < 8; i++)
         {
